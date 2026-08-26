@@ -225,6 +225,9 @@ while [ $i -le $# -o -n "$n" ]; do
 		host|target|build) ;;
 		# original Configure options
 		D)
+			if [ "$k" = 'ccflags' ]; then
+				v="$v -D_GNU_SOURCE"
+			fi
 			setordefine "$k" "$x" "$v" 'define' 'true'
 			;;
 		U)
