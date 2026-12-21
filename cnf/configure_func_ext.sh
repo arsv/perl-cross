@@ -91,8 +91,8 @@ if not hinted d_gnulibc 'yes' 'no'; then
 fi
 
 mstart "Guessing setlocale output format"
-case "$arch" in
-	*-musl-*)
+case "$targetarch" in
+	*-linux-musl*)
 		result "musl (positional)"
 		define d_perl_lc_all_uses_name_value_pairs 'undef'
 		define d_perl_lc_all_category_positions_init 'define'
