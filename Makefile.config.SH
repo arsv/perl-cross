@@ -46,12 +46,6 @@ ifprefixed() {
 	fi
 }
 
-if [ "$usedl" = 'undef' ]; then
-	dynaloader=''
-else
-	dynaloader="DynaLoader"
-fi
-
 cflags="-DPERL_CORE $ccflags $optimize"
 test "$useshrplib" = 'true' && cflags="$cflags $cccdlflags"
 
@@ -122,7 +116,7 @@ cat >> Makefile.config <<END
 package = $package
 perlname = $perlname
 version = $version
-dynaloader = $dynaloader
+dynaloader = DynaLoader
 useshrplib = $useshrplib
 soname = $soname
 patchset = $package-$version
