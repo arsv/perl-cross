@@ -1,5 +1,1 @@
-# NetBSD syscalls
-d_nanosleep='define'
-
-# libraries to test
-libswanted='m'
+d_clock_nanosleep='define'
