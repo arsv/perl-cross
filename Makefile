@@ -241,7 +241,7 @@ ext/DynaLoader/pm_to_blib: %/pm_to_blib: | %/Makefile
 ext/DynaLoader/Makefile: config.h | dist/lib/pm_to_blib
 
 $(static_modules): %/pm_to_blib: | %/Makefile $(nonxs_tgt)
-	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=static static
+	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=static static pm_to_blib
 	@touch $@
 
 $(dynamic_modules) $(disabled_dynamic): %/pm_to_blib: | %/Makefile
@@ -261,9 +261,11 @@ dist/lib/Makefile: dist/lib/Makefile.PL cflags config.h $(CONFIGPM) | miniperl$X
 
 preplibrary = miniperl$X lib/re.pm lib/lib.pm
 
+# ext/re needs LINKTYPE when choosing its compiler flags in Makefile.PL.
 %/Makefile: %/Makefile.PL cflags config.h $(CONFIGPM) | $(XSUBPP) $(preplibrary)
 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
 	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
+	 $(if $(filter $*,$(fullpath_static_ext)),LINKTYPE=static) \
 	 INSTALLDIRS=perl INSTALLMAN1DIR=none INSTALLMAN3DIR=none \
 	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
 
