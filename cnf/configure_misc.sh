@@ -33,7 +33,12 @@ define usemmldlt 'define'
 
 # Used by modules?
 define dlext 'so'
-define dlsrc 'dl_dlopen.xs'
+# Perl modules use DynaLoader::boot_DynaLoader to distinguish perl from miniperl.
+if [ "$usedl" = 'undef' ]; then
+	define dlsrc 'dl_none.xs'
+else
+	define dlsrc 'dl_dlopen.xs'
+fi
 
 # Required by lib/Config.t, and configpm may use these.
 # Empty values pass tests but essentially disable the code
