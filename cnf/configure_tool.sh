@@ -235,7 +235,7 @@ fi
 
 mstart "Trying to guess target OS"
 if not hinted 'osname'; then
-	run $cc -v > try.out 2>&1
+	run $cc -v -E - </dev/null > try.out 2>&1
 	try_dump_out
 
 	_ct=`sed -ne '/^Target: /s///p' try.out`
