@@ -258,9 +258,17 @@ if not hinted 'osname'; then
 			define osname "nto"
 			result "QNX"
 			;;
+		*-openbsd*)
+			define osname "openbsd"
+			result "OpenBSD"
+			;;
 		*-netbsd*)
 			define osname "netbsd"
 			result "NetBSD"
+			;;
+		*-freebsd*)
+			define osname "freebsd"
+			result "FreeBSD"
 			;;
 		*-bsd*)
 			define osname "bsd"

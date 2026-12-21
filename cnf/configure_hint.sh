@@ -77,6 +77,9 @@ if [ -n "$userhints" ]; then
 else
 	tryhints "$archname"
 	tryhints "$osname"
+	case "$osname" in
+		freebsd|netbsd|openbsd) tryhints bsd-common ;;
+	esac
 fi
 
 # Check whether we'll need to append anything to archname

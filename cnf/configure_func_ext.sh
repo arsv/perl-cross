@@ -101,7 +101,7 @@ case "$arch" in
 		define perl_lc_all_category_positions_init '{ 0, 1, 2, 3, 4, 5 }'
 		;;
 	*)
-		result "glibc (name-value)"
+		hinted perl_lc_all_category_positions_init || result "glibc (name-value)"
 		define d_perl_lc_all_uses_name_value_pairs 'define'
 		define d_perl_lc_all_category_positions_init 'undef'
 		define d_perl_lc_all_separator 'undef'
