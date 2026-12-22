@@ -101,7 +101,10 @@ fi
 
 
 if [ "$mode" = 'native' -o "$mode" = 'buildmini' -o "$mode" = "target" ]; then
-	test "$mode" = "target" && define usecrosscompile 'define'
+	if [ "$mode" = "target" ]; then
+		define usecrosscompile 'define'
+		test -f xconfig.sh && define hostosname "$( . ./xconfig.sh; echo "$osname" )"
+	fi
 	define targetarch "$targetarch"
 
 	. $base/configure_version.sh

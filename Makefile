@@ -248,6 +248,9 @@ $(dynamic_modules) $(disabled_dynamic): %/pm_to_blib: | %/Makefile
 	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=dynamic
 	@touch $@
 
+# Match buildcustomize.pl when running extension Makefile.PL scripts.
+makefile_pl = $(if $(CROSS),-MTargetConfig) Makefile.PL
+
 # Make sure re.pm and lib.pm are available for Makefile.PLs to use
 lib/re.pm: ext/re/re.pm
 	cp -f ext/re/re.pm lib/re.pm
@@ -256,14 +259,14 @@ lib/lib.pm: dist/lib/pm_to_blib
 
 dist/lib/Makefile: dist/lib/Makefile.PL cflags config.h $(CONFIGPM) | miniperl$X
 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
-	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
+	cd $(dir $@) && $(top)miniperl_top -I$(top)lib $(makefile_pl) \
 	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
 
 preplibrary = miniperl$X lib/re.pm lib/lib.pm
 
 %/Makefile: %/Makefile.PL cflags config.h $(CONFIGPM) | $(XSUBPP) $(preplibrary)
 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
-	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
+	cd $(dir $@) && $(top)miniperl_top -I$(top)lib $(makefile_pl) \
 	 INSTALLDIRS=perl INSTALLMAN1DIR=none INSTALLMAN3DIR=none \
 	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
 
@@ -325,7 +328,7 @@ lib/ExtUtils/xsubpp: dist/ExtUtils-ParseXS/lib/ExtUtils/xsubpp
 cpan/ExtUtils-ParseXS/Makefile cpan/ExtUtils-Constant/Makefile: \
 		%/Makefile: %/Makefile.PL cflags $(CONFIGPM) | $(preplibrary)
 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
-	cd $(dir $@) && $(top)miniperl_top Makefile.PL PERL_CORE=1 PERL=$(top)miniperl_top
+	cd $(dir $@) && $(top)miniperl_top $(makefile_pl) PERL_CORE=1 PERL=$(top)miniperl_top
 
 cpan/List-Util/pm_to_blib: | ext/DynaLoader/pm_to_blib
 
