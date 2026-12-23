@@ -261,11 +261,12 @@ dist/lib/Makefile: dist/lib/Makefile.PL cflags config.h $(CONFIGPM) | miniperl$X
 
 preplibrary = miniperl$X lib/re.pm lib/lib.pm
 
+$(patsubst %,%/Makefile,$(fullpath_static_ext)): LINKTYPE_ARG = LINKTYPE=static
 %/Makefile: %/Makefile.PL cflags config.h $(CONFIGPM) | $(XSUBPP) $(preplibrary)
 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
 	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
 	 INSTALLDIRS=perl INSTALLMAN1DIR=none INSTALLMAN3DIR=none \
-	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
+	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) $(LINKTYPE_ARG) PERL="$(top)miniperl_top"
 
 # Allow building modules by typing "make cpan/Module-Name"
 .PHONY: $(modules) $(disabled)
